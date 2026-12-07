@@ -39,7 +39,9 @@ def test_packet_loss_is_counted_without_gap_filling():
 
 
 def test_malformed_and_mixed_session_lines_are_rejected():
-    items = envelopes(3, 1, "nominal")
+    # The generator is deliberately materialized because this test needs
+    # both ordered iteration and indexed access to the final envelope.
+    items = list(envelopes(3, 1, "nominal"))
     lines = [json.dumps(item) for item in items]
     lines.insert(1, "{not-json")
     changed = dict(items[-1])
